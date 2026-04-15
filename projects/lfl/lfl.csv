@@ -1,8 +1,8 @@
 part,width,height,qty,can_rotate
-Left,12,26.5,1,true
-right,12,26.5,1,true
-back,17,28,1,true
-door,17,28,1,true
-floor,12,18.5,1,true
-ceiling,12,18.5,1,true
+Left,13.5,26.5,1,true
+right,13.5,26.5,1,true
+back,17,26.5,1,true
+door,17,26.5,1,true
+floor,13.5,18.5,1,true
+ceiling,13.5,18.5,1,true
 shelf,12,17,1,true
