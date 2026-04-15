@@ -1,0 +1,6 @@
+[project]
+name = "furniture"
+version = "0.1.0"
+description = "Drawing and cut-layout tools"
+requires-python = ">=3.13"
+dependencies = []

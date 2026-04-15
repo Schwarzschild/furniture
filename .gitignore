@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+/out/*.pdf
+.pdf
+*.pdf
+projects/*/*.tex
+projects/*/report.md
