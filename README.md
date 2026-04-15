@@ -34,10 +34,9 @@ uv run src/ply_cutlist.py --project lfl --clean
 Default config is `conf/ply4x8.conf` (used automatically unless `--conf` is provided).
 
 It provides:
-- `title` / `project_name`
 - `units`, `sheet_width`, `sheet_height`, `kerf`
 - `opt_iterations`, `seed`
-- `output_tex`, `output_report`
+- no output/title fields; output paths are derived from input mode
 
 ## Outputs
 
@@ -45,3 +44,8 @@ Project mode writes outputs into the project directory:
 - `projects/lfl/layout.tex`
 - `projects/lfl/report.md`
 - `projects/lfl/layout.pdf`
+
+`--cuts` mode writes beside the CSV input:
+- `<cuts-stem>.layout.tex`
+- `<cuts-stem>.report.md`
+- `<cuts-stem>.layout.pdf`

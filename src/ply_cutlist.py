@@ -116,15 +116,12 @@ class Sheet:
 @dataclass(frozen=True)
 class RunConfig:
     conf_path: Path
-    title: str
     units: str
     sheet_width: float
     sheet_height: float
     kerf: float
     opt_iterations: int
     seed: int
-    output_tex: Path
-    output_report: Path
 
 
 def parse_bool(value: str) -> bool:
@@ -229,33 +226,19 @@ def load_run_config(conf_arg: str) -> RunConfig:
         "kerf",
         "opt_iterations",
         "seed",
-        "output_tex",
-        "output_report",
     }
     missing = sorted(required - set(values))
     if missing:
         raise ValueError(f"Missing required config keys in {conf_path.name}: {', '.join(missing)}")
 
-    title = values.get("title") or values.get("project_name") or "Plywood Cut Layout"
-    base_dir = conf_path.parent
-    output_tex = Path(values["output_tex"])
-    if not output_tex.is_absolute():
-        output_tex = (base_dir / output_tex).resolve()
-    output_report = Path(values["output_report"])
-    if not output_report.is_absolute():
-        output_report = (base_dir / output_report).resolve()
-
     return RunConfig(
         conf_path=conf_path,
-        title=title,
         units=values["units"],
         sheet_width=float(values["sheet_width"]),
         sheet_height=float(values["sheet_height"]),
         kerf=float(values["kerf"]),
         opt_iterations=int(values["opt_iterations"]),
         seed=int(values["seed"]),
-        output_tex=output_tex,
-        output_report=output_report,
     )
 
 
@@ -536,9 +519,9 @@ def main() -> None:
         cuts_path = resolve_cuts_path(args.cuts)
         if not cuts_path.exists():
             raise ValueError(f"Cuts CSV not found: {cuts_path}")
-        output_tex = cfg.output_tex
-        output_report = cfg.output_report
-        title = cfg.title
+        output_tex = cuts_path.with_suffix(".layout.tex")
+        output_report = cuts_path.with_suffix(".report.md")
+        title = cuts_path.stem
 
     specs = read_cutlist(cuts_path)
     instances = expand_instances(specs)
@@ -565,6 +548,8 @@ def main() -> None:
     print(f"Wrote report: {output_report}")
     pdf_path = compile_pdf(output_tex)
     print(f"Wrote PDF: {pdf_path}")
+    if args.project:
+        print(f"open {pdf_path}")
 
 
 if __name__ == "__main__":
